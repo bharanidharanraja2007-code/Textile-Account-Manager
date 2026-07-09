@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bharani Saree Account Manager</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🧾 Bharani Saree Account Manager</h1>
+
+<!-- Search Box -->
+<input
+type="text"
+id="search"
+placeholder="🔍 Search Customer..."
+onkeyup="searchCustomer()">
+
+<label>From Date</label>
+<input type="date" id="fromDate">
+
+<label>To Date</label>
+<input type="date" id="toDate">
+
+<button onclick="filterByDateRange()">
+📅 Filter By Date
+</button>
+
+<button onclick="showAllCustomers()">
+📋 Show All
+</button>
+
+<hr>
+
+<!-- Customer Entry -->
+
+<input
+type="text"
+id="name"
+placeholder="Customer Name">
+
+<input
+type="tel"
+id="phone"
+placeholder="Customer Phone Number">
+
+<input
+type="number"
+id="balance"
+placeholder="Balance Amount">
+
+<input
+type="number"
+id="purchase"
+placeholder="Current Purchasing Amount">
+
+<input
+type="number"
+id="paymentHand"
+placeholder="Bill Paying Amount (In Hand)">
+
+<input
+type="number"
+id="paymentGpay"
+placeholder="Bill Paying Amount (In GPay)">
+
+<button onclick="addCustomer()">
+➕ Add Customer
+</button>
+
+<input
+type="file"
+id="restoreFile"
+accept=".json"
+onchange="restoreData(event)"
+style="display:none;">
+
+<hr>
+
+<h2>Total Payment Collection This Month</h2>
+
+<h3 id="total">₹0</h3>
+
+<button onclick="showMonthlyReport()">
+📊 Monthly Report
+</button>
+  
+<div class="button-row">
+
+    <button onclick="showVisitedCustomers()">
+        ✅ Visited Customers
+    </button>
+
+    <button onclick="showPendingCustomers()">
+        📌 Pending Customers
+    </button>
+
+</div>
+
+<button onclick="resetMonthlyCycle()">
+🔄 Reset Month
+</button>
+
+<button onclick="showMonthHistory()">
+📂 Month History
+</button>
+
+<hr>
+
+<h2>Customer List</h2>
+
+<div id="customerList"></div>
+
+</div>
+
+<script src="script.js"></script>
+<!-- Month History Screen -->
+<div id="historyScreen" class="popup" style="display:none;">
+
+    <div class="popup-content">
+
+        <h2>📂 Month History</h2>
+
+        <div id="historyList"></div>
+
+        <br>
+
+        <button onclick="closeHistory()">
+            ❌ Close
+        </button>
+
+    </div>
+
+</div>
+</body>
+</html>
